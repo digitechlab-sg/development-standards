@@ -7,3 +7,8 @@ this repository.
 studies/release-handoff/tested/release_permitted.py is a verbatim 16-line excerpt of DigiTechLab Development Standards (DS)
 v1.8.0, published under this licence so that the study can be reproduced. No other part of DS is
 published or licensed: the framework remains proprietary, all rights reserved.
+
+studies/release-handoff/openshrimp/tested/review.js is a verbatim excerpt of six functions from the
+Openshrimp web app as served at openshrimp.net, published under this licence by its copyright holder so
+that the example can be reproduced. No other part of Openshrimp is published or licensed: the app
+remains proprietary, all rights reserved.

@@ -33,3 +33,25 @@ jobs:
           done
       - name: Reconstructed model (Appendix A) against the function and the policy
         run: python -I model_check.py
+  building-model-example:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+        node: ["18", "22"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: studies/release-handoff
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Files match their published checksums
+        run: sha256sum -c SHA256SUMS
+      - name: Five-step test against the app's review check
+        run: node openshrimp/handoff_test.mjs --csv "$RUNNER_TEMP/os"
+      - name: Regenerated results equal the published results
+        run: cmp openshrimp/results/openshrimp-handoff.csv "$RUNNER_TEMP/os/openshrimp-handoff.csv"

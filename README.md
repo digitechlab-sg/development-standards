@@ -11,6 +11,6 @@ licence in `LICENSE` and the scope stated in `NOTICE`.
 
 | Folder | What it is |
 |---|---|
-| [`studies/release-handoff/`](studies/release-handoff/) | Materials for the paper *Testing the Handoff Between Software Verification and Deployment Approval*: the tested function from DS v1.8.0, a script that reruns every test of it, and the results |
+| [`studies/release-handoff/`](studies/release-handoff/) | Materials for the paper *Testing the Handoff Between Software Verification and Deployment Approval*: the tested function from DS v1.8.0, a script that reruns every test of it, the results, and the same test applied to a building-model review |
 
 More information: [digitechlab.sg](https://digitechlab.sg)
