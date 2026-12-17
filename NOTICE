@@ -1,0 +1,9 @@
+Release identity study: materials
+Copyright 2026 DigiTechLab (digitechlab.sg)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). The licence covers only the files in
+this repository.
+
+tested/release_permitted.py is a verbatim 16-line excerpt of DigiTechLab Development Standards (DS)
+v1.8.0, published under this licence so that the study can be reproduced. No other part of DS is
+published or licensed: the framework remains proprietary, all rights reserved.

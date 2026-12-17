@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite the paper."
+title: "Testing the Handoff Between Software Verification and Deployment Approval: study materials"
+authors:
+  - name: DigiTechLab
+    website: "https://digitechlab.sg"
+version: 1.0.0
+repository-code: "https://github.com/digitechlab-sg/release-identity-study"
+license: Apache-2.0
+# To complete before publication: doi, url, date-released, preferred-citation (arXiv id).

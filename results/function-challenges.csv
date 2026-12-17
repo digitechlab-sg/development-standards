@@ -1,0 +1,21 @@
+challenge,accepted
+delete schema,0
+delete release,0
+delete release.ready,0
+delete release.authorised,0
+delete release.permitted,0
+delete release.authorisation,0
+delete release.authorisation.authorised,0
+delete release.authorisation.reasons,0
+delete release.authorisation.repo,0
+delete release.authorisation.revision,0
+delete release.authorisation.version,0
+unrecognised schema,0
+integer 1 for release.ready,0
+integer 1 for release.authorised,0
+integer 1 for release.permitted,0
+integer 1 for release.authorisation.authorised,0
+blocking reason with all flags true,0
+empty expected repo,0
+empty expected revision,0
+empty expected version,0
