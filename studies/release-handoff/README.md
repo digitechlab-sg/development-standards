@@ -15,16 +15,18 @@ from the same source revision.
 | `tested/PROVENANCE.md` | Where the excerpt comes from, and its sha256 |
 | `run_all.py` | Runs every test of the function reported in the paper and checks each expected result |
 | `results/` | Per-case results written by `run_all.py --csv results` |
+| `model_check.py` | A reconstruction of the paper's companion model from its Appendix A, compared with the tested function and with the policy |
 
-The paper's companion reference model is specified in its Appendix A; its code is not included.
+The original companion model used in the study is not published; `model_check.py` rebuilds it from the paper's Appendix A.
 
 ## Run
 
-Python 3.8 or later, standard library only:
+Python 3.9 or later, standard library only (tested automatically on Linux, Windows and macOS with Python 3.9, 3.10, 3.12 and 3.13):
 
 ```bash
 python3 run_all.py               # exit 0 only if every expected result holds
 python3 run_all.py --csv results # also write the per-case CSV files
+python3 model_check.py            # reconstructed model vs the function and the policy
 ```
 
 It covers:

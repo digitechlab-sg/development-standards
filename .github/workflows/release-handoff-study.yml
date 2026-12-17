@@ -1,0 +1,35 @@
+name: release-handoff-study
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: studies/release-handoff
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Files match their published checksums
+        run: sha256sum -c SHA256SUMS
+      - name: Every test of the tested function
+        run: python -I run_all.py --csv "$RUNNER_TEMP/results"
+      - name: Regenerated results equal the published results
+        run: |
+          for f in matrix challenges input-source; do
+            cmp "results/function-$f.csv" "$RUNNER_TEMP/results/function-$f.csv"
+          done
+      - name: Reconstructed model (Appendix A) against the function and the policy
+        run: python -I model_check.py
