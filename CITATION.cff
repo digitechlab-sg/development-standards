@@ -4,7 +4,8 @@ title: "Testing the Handoff Between Software Verification and Deployment Approva
 authors:
   - name: DigiTechLab
     website: "https://digitechlab.sg"
-version: 1.0.0
+version: 1.0.1
+date-released: "2026-12-18"
 repository-code: "https://github.com/digitechlab-sg/development-standards"
 license: Apache-2.0
-# To complete before publication: doi, url, date-released, preferred-citation (arXiv id).
+# To complete after release: doi (from Zenodo) and preferred-citation (arXiv id).

@@ -21,7 +21,7 @@ The original companion model used in the study is not published; `model_check.py
 
 ## Run
 
-Python 3.9 or later, standard library only (tested automatically on Linux, Windows and macOS with Python 3.9, 3.10, 3.12 and 3.13):
+Python 3.9 or later, standard library only (tested automatically on Ubuntu 24.04, Windows and macOS with Python 3.9, 3.10, 3.12 and 3.13):
 
 ```bash
 python3 run_all.py               # exit 0 only if every expected result holds
