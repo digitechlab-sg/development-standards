@@ -16,7 +16,7 @@ from the same source revision.
 | `run_all.py` | Runs every test of the function reported in the paper and checks each expected result |
 | `results/` | Per-case results written by `run_all.py --csv results` |
 | `model_check.py` | A reconstruction of the paper's companion model from its Appendix A, compared with the tested function and with the policy |
-| `openshrimp/` | The five-step test applied to a building-model review in the Openshrimp app (paper, section 6): a verbatim excerpt of the app's review functions, the test and its results |
+| `openshrimp/` | The five-step test applied to a building-model review in the openshrimp.net app (paper, section 6): a verbatim excerpt of the app's review functions, the test and its results |
 
 The original companion model used in the study is not published; `model_check.py` rebuilds it from the paper's Appendix A.
 

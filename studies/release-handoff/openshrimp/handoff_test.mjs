@@ -1,4 +1,4 @@
-// Five-step handoff test applied to a building-model review in the Openshrimp app.
+// Five-step handoff test applied to a building-model review in the openshrimp.net app.
 //
 // Loads the verbatim excerpt in tested/review.js (the app's own review functions), records
 // reviews of a synthetic drawing set, then changes one item at a time and reads whether each

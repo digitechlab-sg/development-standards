@@ -1,8 +1,8 @@
-# Provenance of the Openshrimp excerpt
+# Provenance of the openshrimp.net excerpt
 
 | Item | Value |
 |---|---|
-| Application | Openshrimp, an IFC modelling web app (private source, proprietary licence) |
+| Application | openshrimp.net, an IFC modelling web app (private source, proprietary licence) |
 | Build tested | `app.652af75b4066.js` as served at https://openshrimp.net/ (Last-Modified 15 December 2026, downloaded 18 December 2026) |
 | sha256 of that file | `652af75b4066df4a3d14b3ded86845316e5b95e352d16ba32e4ebc1451575ded` |
 | Functions | `osPipeCopy`, `osPipeAssert`, `osPipeNow`, `osPipeHash`, `osPipeReview`, `osPipeReviewed` |
