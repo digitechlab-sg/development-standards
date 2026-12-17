@@ -5,6 +5,6 @@ authors:
   - name: DigiTechLab
     website: "https://digitechlab.sg"
 version: 1.0.0
-repository-code: "https://github.com/digitechlab-sg/release-identity-study"
+repository-code: "https://github.com/digitechlab-sg/development-standards"
 license: Apache-2.0
 # To complete before publication: doi, url, date-released, preferred-citation (arXiv id).
