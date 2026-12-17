@@ -48,3 +48,10 @@ mode==="checked"&&osPipeAssert(validation.localReady,"Local release checks faile
 Validation also raises other issues (build state, recognition gaps, requirement profiles and more).
 The harness exercises only the three review issues, so its delivery column means "not held by a
 review", not "ready to submit".
+
+## What was executed
+
+Only the six excerpted functions run. The harness evaluates the two gates from the three review
+results using the expressions above; it does not execute the app's build or export code. Source
+digests are recorded by the app's drawing-import path (`osPipeRun`); the app's separate CAD
+drawing-set path records no digest and was not tested.

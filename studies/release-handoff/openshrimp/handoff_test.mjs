@@ -5,8 +5,11 @@
 // review still holds. The two gates follow the app's code, quoted in tested/PROVENANCE.md:
 //   approved build   = sources reviewed AND levels reviewed
 //   checked delivery = sources AND levels AND scope reviewed (other delivery checks not exercised)
-// A second, deliberately faulty check compares each review with its own record; it is the
-// control that shows the test can fail.
+// Two deliberately faulty checks are negative controls:
+//   self      compares each review with its own stored copy, so it can never fail (the analogue of
+//             taking every expected identifier from the report);
+//   namesize  recognises source drawings by file name and size only, ignoring the digest; the levels
+//             and scope reviews use the app's check. A partial, realistic fault.
 //
 // Usage: node handoff_test.mjs [--csv DIR] [--bundle FILE]
 //   --bundle FILE  also confirm the excerpt occurs verbatim in a downloaded copy of the app.
@@ -55,12 +58,16 @@ const original = osPipeCopy({ sources: job.sources, proposals: job.result.propos
 const SUBJECTS = ['sources', 'levels', 'scope'];
 const checks = {
   app: s => osPipeReviewed(job, s),
-  // Faulty control: compares the review's record with itself, so it can never fail.
-  faulty: s => !!job.reviews[s] && job.reviews[s].basis === job.reviews[s].basis,
+  self: s => !!job.reviews[s] && job.reviews[s].basis === job.reviews[s].basis,
+  namesize: s => {
+    if (s !== 'sources') return osPipeReviewed(job, s);
+    const key = L => JSON.stringify(L.map(f => [f.name, f.bytes]));
+    return !!job.reviews.sources && key(JSON.parse(job.reviews.sources.basis)) === key(job.sources);
+  },
 };
 const STEPS = [
   ['Original drawing set and model, as reviewed', () => {}],
-  ['Drawing A-101 re-issued as revision C, same file name', async () => {
+  ['Drawing A-101 re-issued as revision C, same file name and size', async () => {
     job.sources[0].sha256 = await osPipeHash(drawing('C')); job.sources[0].bytes = drawing('C').length; }],
   ['Level 2ND moved from +3.50 m to +3.60 m', () => { job.result.proposals.storeys[1].elevation_m = 3.6; }],
   ['Wall W1 lengthened from 8.00 m to 8.20 m', () => { job.result.proposals.proposals[0].args.length_m = 8.2; }],
@@ -89,16 +96,16 @@ for (const [name, check] of Object.entries(checks)) {
     }
   }
 }
-// The control must be caught by the test: its delivery decisions must differ from (1,0,0,0,1).
-const faultyDelivery = rows.filter(r => r.check === 'faulty').map(r => r.delivery).join('');
-const caught = faultyDelivery !== '10001';
-if (!caught) ok = false;
+// Each control must be caught by the test: its delivery decisions must differ from (1,0,0,0,1).
+const seq = name => rows.filter(r => r.check === name).map(r => r.delivery).join('');
+const controls = ['self', 'namesize'].map(name => ({ name, seq: seq(name), caught: seq(name) !== '10001' }));
+if (controls.some(c => !c.caught)) ok = false;
 
 const pad = (x, n) => String(x).padEnd(n);
-console.log('\n' + pad('check', 7) + pad('step', 5) + pad('change', 56) + 'src lev scp build deliver');
-for (const r of rows) console.log(pad(r.check, 7) + pad(r.step, 5) + pad(r.change, 56) + [r.sources, r.levels, r.scope, r.build, r.delivery].map(v => pad(v, 4)).join(''));
-console.log('\nApp check, delivery sequence: ' + rows.filter(r => r.check === 'app').map(r => r.delivery).join(','));
-console.log('Faulty control, delivery sequence: ' + faultyDelivery.split('').join(',') + (caught ? '  (caught by the test)' : '  (NOT caught)'));
+console.log('\n' + pad('check', 9) + pad('step', 5) + pad('change', 56) + 'src lev scp build deliver');
+for (const r of rows) console.log(pad(r.check, 9) + pad(r.step, 5) + pad(r.change, 56) + [r.sources, r.levels, r.scope, r.build, r.delivery].map(v => pad(v, 4)).join(''));
+console.log('\nApp check, delivery sequence: ' + seq('app').split('').join(','));
+for (const c of controls) console.log('Control ' + c.name + ', delivery sequence: ' + c.seq.split('').join(',') + (c.caught ? '  (caught by the test)' : '  (NOT caught)'));
 
 const dir = arg('--csv');
 if (dir) {
