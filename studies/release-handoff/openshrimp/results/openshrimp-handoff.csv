@@ -14,3 +14,8 @@ namesize,2,"Drawing A-101 re-issued as revision C, same file name and size",1,1,
 namesize,3,Level 2ND moved from +3.50 m to +3.60 m,1,0,0,0,0
 namesize,4,Wall W1 lengthened from 8.00 m to 8.20 m,1,1,0,1,0
 namesize,5,Original restored,1,1,1,1,1
+levels,1,"Original drawing set and model, as reviewed",1,1,1,1,1
+levels,2,"Drawing A-101 re-issued as revision C, same file name and size",0,1,1,0,0
+levels,3,Level 2ND moved from +3.50 m to +3.60 m,1,1,0,1,0
+levels,4,Wall W1 lengthened from 8.00 m to 8.20 m,1,1,0,1,0
+levels,5,Original restored,1,1,1,1,1

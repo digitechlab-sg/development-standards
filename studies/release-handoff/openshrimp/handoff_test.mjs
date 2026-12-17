@@ -10,6 +10,9 @@
 //             taking every expected identifier from the report);
 //   namesize  recognises source drawings by file name and size only, ignoring the digest; the levels
 //             and scope reviews use the app's check. A partial, realistic fault.
+//   levels    treats the levels review as always valid; the other two use the app's check. Because the
+//             scope review also covers the levels, this fault is expected to be hidden in the delivery
+//             sequence and visible only in the build column: the masking case.
 //
 // Usage: node handoff_test.mjs [--csv DIR] [--bundle FILE]
 //   --bundle FILE  also confirm the excerpt occurs verbatim in a downloaded copy of the app.
@@ -64,6 +67,7 @@ const checks = {
     const key = L => JSON.stringify(L.map(f => [f.name, f.bytes]));
     return !!job.reviews.sources && key(JSON.parse(job.reviews.sources.basis)) === key(job.sources);
   },
+  levels: s => s === 'levels' ? !!job.reviews.levels : osPipeReviewed(job, s),
 };
 const STEPS = [
   ['Original drawing set and model, as reviewed', () => {}],
@@ -96,16 +100,20 @@ for (const [name, check] of Object.entries(checks)) {
     }
   }
 }
-// Each control must be caught by the test: its delivery decisions must differ from (1,0,0,0,1).
-const seq = name => rows.filter(r => r.check === name).map(r => r.delivery).join('');
-const controls = ['self', 'namesize'].map(name => ({ name, seq: seq(name), caught: seq(name) !== '10001' }));
-if (controls.some(c => !c.caught)) ok = false;
+// Controls self and namesize must be caught by the delivery sequence (differ from 1,0,0,0,1).
+// Control levels is predicted to be masked in delivery and caught only in the build column.
+const seq = (name, col = 'delivery') => rows.filter(r => r.check === name).map(r => r[col]).join('');
+const controls = ['self', 'namesize', 'levels'].map(name => ({ name, seq: seq(name), caught: seq(name) !== '10001' }));
+const masked = { delivery: seq('levels'), build: seq('levels', 'build'), appBuild: seq('app', 'build') };
+const maskingAsPredicted = masked.delivery === '10001' && masked.build !== masked.appBuild;
+if (!controls[0].caught || !controls[1].caught || !maskingAsPredicted) ok = false;
 
 const pad = (x, n) => String(x).padEnd(n);
-console.log('\n' + pad('check', 9) + pad('step', 5) + pad('change', 56) + 'src lev scp build deliver');
-for (const r of rows) console.log(pad(r.check, 9) + pad(r.step, 5) + pad(r.change, 56) + [r.sources, r.levels, r.scope, r.build, r.delivery].map(v => pad(v, 4)).join(''));
+console.log('\n' + pad('check', 9) + pad('step', 5) + pad('change', 64) + 'src lev scp build deliver');
+for (const r of rows) console.log(pad(r.check, 9) + pad(r.step, 5) + pad(r.change, 64) + [r.sources, r.levels, r.scope, r.build, r.delivery].map(v => pad(v, 4)).join(''));
 console.log('\nApp check, delivery sequence: ' + seq('app').split('').join(','));
-for (const c of controls) console.log('Control ' + c.name + ', delivery sequence: ' + c.seq.split('').join(',') + (c.caught ? '  (caught by the test)' : '  (NOT caught)'));
+for (const c of controls) console.log('Control ' + c.name + ', delivery sequence: ' + c.seq.split('').join(',') + (c.caught ? '  (caught by the delivery sequence)' : '  (not caught by the delivery sequence)'));
+console.log('Control levels, build sequence: ' + masked.build.split('').join(',') + ' vs app ' + masked.appBuild.split('').join(',') + (maskingAsPredicted ? '  (masked in delivery, caught in build, as predicted)' : '  (NOT as predicted)'));
 
 const dir = arg('--csv');
 if (dir) {

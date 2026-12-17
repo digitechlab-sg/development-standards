@@ -42,7 +42,7 @@ It covers:
 - the 20 malformed or inconsistent inputs (Table 2);
 - the fixed-report replay (Table 4);
 - the input-source check, 40 decisions (section 5.1).
-- the building-model example: five steps against the app's review check, and a faulty control (section 6).
+- the building-model example: five steps against the app's review check, and three faulty controls, one of which the delivery decision alone cannot detect (section 6).
 
 Before running anything, each script checks its excerpt against the recorded sha256 and stops if the
 excerpt has changed.
